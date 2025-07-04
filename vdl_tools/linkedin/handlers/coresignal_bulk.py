@@ -7,6 +7,7 @@ from vdl_tools.shared_tools.tools.logger import logger
 
 
 from vdl_tools.linkedin.handlers.coresignal_query import create_esl_dsl_query
+from security import safe_requests
 
 MAX_N_TIMES_PROCESSING = 10
 SECONDS_BETWEEN_REQUESTS = 60
@@ -53,7 +54,7 @@ def get_processed_filenames(
     still_processing = True
     i = 0
     while still_processing:
-        files_request = requests.get(
+        files_request = safe_requests.get(
             f"https://api.coresignal.com/cdapi/v1/bulk_collect/{request_id}/files",
             headers=get_headers(api_key),
             timeout=360,
@@ -87,7 +88,7 @@ def retrieve_bulk_results(request_id, filepart_names, api_key):
     logger.info("Retrieving bulks results for %s filenames", len(filepart_names))
     results = []
     for i, filename in enumerate(filepart_names):
-        file_part = requests.get(
+        file_part = safe_requests.get(
             f"https://api.coresignal.com/cdapi/v1/bulk_collect/{request_id}/files/{filename}",
             headers=get_headers(api_key),
             timeout=360,

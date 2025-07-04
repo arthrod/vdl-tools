@@ -1,6 +1,7 @@
 import configparser
 from pathlib import Path
 import requests
+from security import safe_requests
 
 
 def cloudflare_worker(cdn_url: str, url: str):
@@ -11,7 +12,7 @@ def cloudflare_worker(cdn_url: str, url: str):
     config.read(configpath)
     CF_API_KEY = config["cloudflare"]["api_key"]
     auth_header = {"Authorization": "Bearer %s" % CF_API_KEY}
-    cf_zone = requests.get(
+    cf_zone = safe_requests.get(
         "https://api.cloudflare.com/client/v4/zones", headers=auth_header
     )
 

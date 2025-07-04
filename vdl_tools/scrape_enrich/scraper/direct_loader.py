@@ -2,6 +2,7 @@ from bs4 import BeautifulSoup
 import requests
 
 from vdl_tools.shared_tools.tools.logger import logger
+from security import safe_requests
 
 
 HEADERS = {
@@ -17,7 +18,7 @@ def load_website_psql(
     try:
         if not url.startswith('http'):
             url = f'https://{url}'
-        res = requests.get(
+        res = safe_requests.get(
             url,
             headers=HEADERS,
             timeout=60,
@@ -61,7 +62,7 @@ def load_website(url: str):
     try:
         if not url.startswith('http'):
             url = f'https://{url}'
-        res = requests.get(url, headers=HEADERS)
+        res = safe_requests.get(url, headers=HEADERS)
     except requests.RequestException as re:
         logger.warn(f'Caught exception for {url}')
         logger.error(re)

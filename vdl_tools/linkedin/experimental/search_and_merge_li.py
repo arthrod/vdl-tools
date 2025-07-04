@@ -1,7 +1,5 @@
 import concurrent.futures
 from urllib.parse import urljoin
-
-import requests
 import pandas as pd
 
 from vdl_tools.scrape_enrich.scraper.direct_loader import HEADERS
@@ -9,11 +7,12 @@ from vdl_tools.scrape_enrich.scraper.scrape_websites import SINGLE_PAGE_WEBSITES
 from vdl_tools.shared_tools.database_cache.database_utils import get_session
 from vdl_tools.shared_tools.tools.logger import logger
 from vdl_tools.linkedin.org_loader import get_organizations_by_search, scrape_organizations_psql
+from security import safe_requests
 
 
 def get_final_redirect(url):
     try:
-        response = requests.get(
+        response = safe_requests.get(
             url,
             headers=HEADERS,
             timeout=30,

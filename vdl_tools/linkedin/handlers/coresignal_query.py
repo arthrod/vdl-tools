@@ -4,6 +4,7 @@ import urllib
 
 from vdl_tools.shared_tools.tools.logger import logger
 from vdl_tools.linkedin.utils.linkedin_url import extract_linkedin_id
+from security import safe_requests
 
 _base_url = "https://api.coresignal.com/cdapi/v1"
 
@@ -35,7 +36,7 @@ def _get_coresignal_base(_id: str, api_key: str, endpoint: str):
     }
     if endpoint not in ENDPOINTS:
         raise ValueError(f'Invalid endpoint: {endpoint}')
-    res = requests.get(
+    res = safe_requests.get(
         f'{_base_url}/{ENDPOINTS[endpoint]}/collect/{_id}',
         headers=headers,
         timeout=60,

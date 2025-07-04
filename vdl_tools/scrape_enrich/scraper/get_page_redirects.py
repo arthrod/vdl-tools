@@ -1,14 +1,13 @@
 import concurrent.futures
 
-import requests
-
 from vdl_tools.scrape_enrich.scraper.direct_loader import HEADERS
 from vdl_tools.shared_tools.tools.logger import logger
+from security import safe_requests
 
 
 def get_final_redirect(url):
     try:
-        response = requests.get(
+        response = safe_requests.get(
             url,
             headers=HEADERS,
             timeout=30,

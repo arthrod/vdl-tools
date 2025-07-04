@@ -1,13 +1,13 @@
 ### Central collection of functions for image downloading and processing ###
 ### Refactored by Jesse Russell and Eric Berlow
 import os
-import requests
 import boto3
 import pandas as pd
 from botocore.exceptions import ClientError
 import mimetypes
 import vdl_tools.shared_tools.s3_tools as s3_tools
 from vdl_tools.shared_tools.tools.config_utils import get_configuration
+from security import safe_requests
 
 ### Config Setup ###
 config = get_configuration()
@@ -82,7 +82,7 @@ def download_images(csv_file="sample_image_list.csv",image_dir=IMAGE_DIR,as_png=
             image_url = row.image_url
             if image_url:
                 filename = get_image_name(row.filename)
-                r = requests.get(image_url, timeout=10, headers=headers)               
+                r = safe_requests.get(image_url, timeout=10, headers=headers)               
                 ext = image_ext_or_none(r)
                 
                 if ext:                                          
@@ -139,7 +139,7 @@ def download_images_df(df, image_dir=IMAGE_DIR,as_png=True):
             image_url = row.image_url
             if image_url and image_url.startswith('http'):
                 filename = get_image_name(row.name)
-                r = requests.get(image_url, timeout=10, headers=headers)               
+                r = safe_requests.get(image_url, timeout=10, headers=headers)               
                 ext = image_ext_or_none(r)
 
                 if ext:                                          
