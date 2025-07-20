@@ -9,6 +9,7 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 from google.auth.transport.requests import Request
 
 from vdl_tools.shared_tools.tools.config_utils import get_configuration
+import fickling
 
 
 SCOPES = [
@@ -27,7 +28,7 @@ def get_sheets_service(credentials_json=None):
     # It's automatically created when the authorization flow completes for the first time.
     if os.path.exists('google_sheets_token.pickle'):
         with open('google_sheets_token.pickle', 'rb') as token:
-            creds = pickle.load(token)
+            creds = fickling.load(token)
 
     # If there are no valid credentials or the credentials are expired, let's log in again.
     if not creds or not creds.valid:
