@@ -85,7 +85,7 @@ def get_chromedriver_version():
         if major == saved_major:
             return saved_version
 
-    res_ver = requests.get('https://googlechromelabs.github.io/chrome-for-testing/known-good-versions.json')
+    res_ver = requests.get('https://googlechromelabs.github.io/chrome-for-testing/known-good-versions.json', timeout=60)
     data = res_ver.json()
 
     versions = data['versions']

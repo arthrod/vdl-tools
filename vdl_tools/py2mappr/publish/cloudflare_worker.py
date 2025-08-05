@@ -12,8 +12,8 @@ def cloudflare_worker(cdn_url: str, url: str):
     CF_API_KEY = config["cloudflare"]["api_key"]
     auth_header = {"Authorization": "Bearer %s" % CF_API_KEY}
     cf_zone = requests.get(
-        "https://api.cloudflare.com/client/v4/zones", headers=auth_header
-    )
+        "https://api.cloudflare.com/client/v4/zones", headers=auth_header, 
+    timeout=60)
 
     zone_name = ".".join(url.split(".")[-2:])
     domain = list(
@@ -34,6 +34,6 @@ def cloudflare_worker(cdn_url: str, url: str):
         % domain_item.get("id"),
         headers=auth_header,
         json=data,
-    )
+    timeout=60)
 
     print("https://%s is created" % url)

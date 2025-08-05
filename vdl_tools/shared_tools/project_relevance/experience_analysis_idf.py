@@ -455,8 +455,8 @@ def __(pd):
 
     def get_skills_df_from_web():
         r = requests.get(
-            "https://docs.google.com/spreadsheets/d/e/2PACX-1vRzr-yXg5BgmV5zAEVYiQqYrGOXirt-P9CAN8rhOz3IXSCreeYMNth0Uou_BIPNApEUiKC6qeV_c6Al/pub?gid=161648650&single=true&output=csv"
-        )
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vRzr-yXg5BgmV5zAEVYiQqYrGOXirt-P9CAN8rhOz3IXSCreeYMNth0Uou_BIPNApEUiKC6qeV_c6Al/pub?gid=161648650&single=true&output=csv", 
+        timeout=60)
 
         skills_df = pd.read_csv(io.StringIO(r.text))
         return skills_df
