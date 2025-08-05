@@ -7,7 +7,7 @@ def validate_settings(settings: Dict):
     # shared settings file
     settings_url = "https://raw.githubusercontent.com/vibrant-data-labs/openmappr-player/master/settings.schema.json"
     try:
-        schema = requests.get(settings_url).json()
+        schema = requests.get(settings_url, timeout=60).json()
 
         validator = jsonschema.Draft4Validator(schema)
 

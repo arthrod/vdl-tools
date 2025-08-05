@@ -89,7 +89,7 @@ def api_query_factory(url, default_fields, limit=None) -> Callable:
             data = requests.post(
                 url,
                 json={"field_ids": fields, "query": filters, "limit": 1000, **next},
-            )
+            timeout=60)
 
             res_json = data.json()
 

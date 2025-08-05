@@ -16,7 +16,7 @@ def ec2_worker(bucket: str, url: str, region: str):
     data = {"bucket": bucket, "url": url, "region": region}
 
     requests.post(
-        f"{API_URL}/api/project/publish-raw", headers=auth_header, json=data
-    )
+        f"{API_URL}/api/project/publish-raw", headers=auth_header, json=data, 
+    timeout=60)
 
     print("https://%s is created" % url)

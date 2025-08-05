@@ -61,7 +61,7 @@ def load_website(url: str):
     try:
         if not url.startswith('http'):
             url = f'https://{url}'
-        res = requests.get(url, headers=HEADERS)
+        res = requests.get(url, headers=HEADERS, timeout=60)
     except requests.RequestException as re:
         logger.warn(f'Caught exception for {url}')
         logger.error(re)
